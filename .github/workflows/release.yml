@@ -120,6 +120,16 @@ jobs:
       - name: Install cross
         uses: taiki-e/install-action@cross
 
+      # The runner's MinGW is 64-bit only; the 32-bit linker comes from
+      # the MSYS2 install the Windows image ships.
+      - name: Install the 32-bit MinGW linker
+        if: matrix.target == 'i686-pc-windows-gnu'
+        shell: pwsh
+        run: |
+          C:\msys64\usr\bin\pacman.exe -S --noconfirm --needed mingw-w64-i686-gcc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "C:\msys64\mingw32\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+
       # cross needs Docker, which only the Linux runners have; Windows
       # and macOS build their own targets with cargo.
       - name: Build
