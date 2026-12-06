@@ -8,7 +8,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the crate is pre-1.0, minor breaking changes may land in patch releases.
 
-## [0.0.7] - Unreleased
+## [0.0.8] - Unreleased
+
+### Changed
+
+- **`qrcode` 0.14.1 to 0.15.0.** `qrc` re-exports `qrcode::types::QrError`
+  as `qrc::QrError`, so that type now comes from `qrcode` 0.15. In 0.15
+  `QrError` implements `std::error::Error` only with the `std` feature,
+  which `qrc` now turns on; without it `?` into
+  `Box<dyn std::error::Error>` stopped compiling.
+- **The API docs move to docs.qrclib.com**, on Cloudflare Workers
+  instead of GitHub Pages, through the shared `docs.yml` with `host:
+  cloudflare`. `/` and `/qrc` answer with a 301 to `/qrc/index.html`,
+  every page gets security headers, a missing page gets a 404 status,
+  and doc.qrclib.com answers with a 301 to the same path on
+  docs.qrclib.com.
+- **Workflow permissions.** CI and Release default to `contents:
+  read`; only the jobs that write ask for more.
+
+## [0.0.7] - 2026-11-01
 
 ### Changed
 

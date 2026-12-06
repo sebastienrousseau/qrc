@@ -1,0 +1,37 @@
+name: Docs
+
+# Builds the API documentation and serves it on docs.qrclib.com from
+# Cloudflare Workers, through the shared pipelines docs.yml: main
+# deploys production, other pushed branches deploy a workers.dev
+# preview, and pull requests only build.
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    # docs.yml's GitHub Pages job asks for pages and id-token write, and
+    # GitHub checks that at startup even though host: cloudflare skips
+    # the job.
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@main
+    with:
+      type: rust
+      redirect-crate: qrc
+      host: cloudflare
+      domain: docs.qrclib.com
+    secrets: inherit

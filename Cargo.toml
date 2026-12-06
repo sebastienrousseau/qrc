@@ -14,7 +14,7 @@ license = "MIT OR Apache-2.0"
 name = "qrc"
 repository = "https://github.com/sebastienrousseau/qrc/"
 rust-version = "1.89.0"
-version = "0.0.7"
+version = "0.0.8"
 include = [
     "/LICENSE-APACHE",
     "/LICENSE-MIT",
@@ -40,9 +40,9 @@ wasm-bindgen = { version = "0.2", optional = true }
 
 [dependencies.qrcode]
 default-features = false
-features = ["svg"]
+features = ["std", "svg"]
 optional = false
-version = "0.14.1"
+version = "0.15.0"
 
 [dev-dependencies]
 criterion = "0.8.2"
