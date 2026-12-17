@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the crate is pre-1.0, minor breaking changes may land in patch releases.
 
+## [Unreleased]
+
+### Changed
+
+- **The shared `docs.yml` is pinned to pipelines v0.0.8**
+  (`bc5f32f`) by full commit SHA instead of `@main`, so a change to the
+  pipelines default branch no longer reaches this repository's docs
+  build unreviewed. v0.0.8 also writes a Content-Security-Policy for
+  every Cloudflare-hosted docs site.
+
 ## [0.0.8] - 2026-12-06
 
 ### Changed
